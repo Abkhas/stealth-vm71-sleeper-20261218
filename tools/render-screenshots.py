@@ -6,7 +6,7 @@ B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 R = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 def F(s, b=True): return ImageFont.truetype(B if b else R, s)
 INK = (18, 51, 50); TEAL = (18, 51, 50); AMBER = (245, 166, 35)
-RED = (178, 44, 36); CREAM = (243, 233, 210); PAPER = (255, 250, 238)
+RED = (178, 44, 36); CREAM = (250, 244, 224); PAPER = (255, 250, 238)
 OUT = os.path.join(os.path.dirname(__file__), "..", "screenshots")
 
 def pill(d, cx, cy, text, size=20, fill=PAPER, fg=INK, outline=(150, 130, 95)):
@@ -47,8 +47,8 @@ def berths(d, rows=((218, "BERTH Zz 22%"), (330, "BERTH Zz 22%"))):
     for y, label in rows:
         for x in (28, 272):
             if y == 330 and x == 272: continue
-            d.rectangle([x, y, x + 216, y + 66], fill=(122, 74, 107), outline=INK, width=3)
-            d.rectangle([x, y, x + 216, y + 20], fill=(150, 96, 132))
+            d.rectangle([x, y, x + 216, y + 66], fill=(168, 118, 152), outline=INK, width=3)
+            d.rectangle([x, y, x + 216, y + 20], fill=(196, 152, 182))
             d.ellipse([x + 14, y + 26, x + 62, y + 52], fill=(255, 250, 238), outline=INK, width=2)
             d.text((x + 70, y + 32), label, font=F(15), fill=(255, 255, 255))
     # luggage rack cover
@@ -62,7 +62,7 @@ def cone(d, x, y, ang, length=430, half=0.42, alpha=92):
     for i in range(25):
         a = ang - half + 2 * half * i / 24
         pts.append((x + length * math.cos(a), y + length * math.sin(a)))
-    d.polygon(pts, fill=(245, 166, 35, alpha))
+    d.polygon(pts, fill=(232, 84, 96, alpha))
     for s in (-half, half):
         d.line([(x, y), (x + length * math.cos(ang + s), y + length * math.sin(ang + s))],
                fill=(220, 130, 20, 200), width=4)
@@ -120,7 +120,7 @@ def base(bg=CREAM):
 def shot1():
     im, d = base(); banner(d, "Steam washes your soot prints — Odile hunts the ghost.")
     windows(d); berths(d)
-    cone(d, 812, 216, math.pi + 0.55, 470, 0.44, 96)          # Odile hero cone
+    cone(d, 812, 216, math.pi + 0.55, 470, 0.44, 150)          # Odile hero cone
     cone(d, 700, 372, math.pi - 0.2, 300, 0.38, 60)           # Sable
     cone(d, 338, 196, 0.7, 240, 0.36, 55)                     # Milo
     # steam cloud hiding player
@@ -140,9 +140,8 @@ def shot1():
     ghost(d, 520, 396, 1.05)
     pill(d, 504, 298, "ODILE thinks: HERE ?", 20, fill=(255, 255, 255))
     pill(d, 628, 286, "ODILE remembers · route changed", 18)
-    pill(d, 616, 252, "E wipe porthole · steam 3.4 s", 18)
     # conductors
-    person(d, 812, 268, (165, 42, 42), 1.45)
+    person(d, 812, 272, (165, 42, 42), 1.6)
     pill(d, 812, 128, "ODILE 76% · hunts prints", 21, fill=(255, 240, 200))
     person(d, 368, 238, (184, 134, 11), 0.95)
     pill(d, 368, 140, "MILO 34% · turns 1.4 s", 18)
@@ -174,7 +173,7 @@ def shot2():
         d.rectangle([x, 250, x + 216, 316], fill=(255, 250, 238), outline=INK, width=3)
         d.rectangle([x, 250, x + 216, 272], fill=RED)
         d.text((x + 108, 292), "DINING TABLE", font=F(18), fill=INK, anchor="mm")
-    cone(d, 830, 230, math.pi + 0.4, 500, 0.44, 96)
+    cone(d, 830, 230, math.pi + 0.4, 500, 0.44, 150)
     for cx, cy, r in [(380, 430, 80), (470, 412, 92), (560, 436, 78)]:
         d.ellipse([cx - r, cy - r//2, cx + r, cy + r//2], fill=(190, 220, 225, 170))
     prints(d, [(180, 470), (240, 452), (300, 468), (360, 450), (420, 466)], washed_from=3)
